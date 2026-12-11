@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c1b1a">
+  <meta name="robots" content="noindex">
+  <title>C# Quest — статьи</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <script>
+    (function () {
+      let theme = null;
+      try { theme = localStorage.getItem("csqr:theme"); } catch {}
+      if (theme !== "light" && theme !== "dark") theme = "dark";
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./reader.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">C# <span>Quest</span></a>
+    <div class="stats">
+      <a class="navlink" href="#/methods">Методы</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Сменить тему"></button>
+    </div>
+  </header>
+  <div id="update-banner" class="update-banner" hidden>
+    <span>Статьи обновлены</span>
+    <button class="btn" type="button" id="update-apply">Обновить</button>
+  </div>
+  <main id="root"></main>
+  <script type="module" src="./reader.js"></script>
+</body>
+</html>
